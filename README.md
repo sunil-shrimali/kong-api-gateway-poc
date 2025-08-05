@@ -3,8 +3,9 @@
 This project shows a **minimal, fully-local** micro-services stack:
 
 * **`service1`** and **`service2`** – two independent [FastAPI](https://fastapi.tiangolo.com/) applications
-* **Kong Ingress Controller** acting as API-Gateway inside the cluster
-  * Secured by **JWT authentication** + **ACL** plugins
+* **Kong Ingress Controller** acting as API-Gateway inside the cluster  
+  * Secured by **JWT authentication** + **ACL** plugins (tokens can be issued by **Keycloak**)  
+* **Keycloak** (`k8s/keycloak.yaml`) – optional local identity provider
 * **Minikube** runs the cluster and exposes Kong via a NodePort
 * **No Docker Hub** – application images are built directly into the Minikube Docker daemon
 
@@ -57,14 +58,15 @@ chmod +x scripts/deploy.sh
 
 What the script does:
 
-1. Builds `service1:local` and `service2:local` images.
-2. Creates namespace **`apps`** and deploys both services (Deployment + Service).
-3. Installs **Kong Ingress Controller** via Helm (namespace `kong`).
-4. Configures two Kong plugins: JWT + ACL.
-5. Creates a **consumer** (`demo-user`) belonging to ACL group `trusted` with HS256 credentials.
-6. Applies an **Ingress** that routes:
-   * `/service1` → _service1_
-   * `/service2` → _service2_
+1. Builds `service1:local` and `service2:local` images.  
+2. Creates namespace **`apps`** and deploys both services (Deployment + Service).  
+3. Installs **Kong Ingress Controller** via Helm (namespace `kong`).  
+4. Configures two Kong plugins: JWT + ACL.  
+5. Creates a **consumer** (`demo-user`) belonging to ACL group `trusted` with HS256 credentials.  
+6. Applies an **Ingress** that routes:  
+   * `/service1` → _service1_  
+   * `/service2` → _service2_  
+7. (Optional) Deploys **Keycloak** by applying `k8s/keycloak.yaml`.
 
 The full installation usually completes in ~2–3 minutes.
 
@@ -170,6 +172,7 @@ kong-v1/
 │   ├── service2.yaml
 │   ├── kong-plugins.yaml
 │   ├── kong-consumer.yaml
+│   ├── keycloak.yaml
 │   └── ingress.yaml
 ├── scripts/
 │   └── deploy.sh            # one-shot installer
