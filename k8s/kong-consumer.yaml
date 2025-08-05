@@ -1,0 +1,24 @@
+apiVersion: configuration.konghq.com/v1
+kind: KongConsumer
+metadata:
+  name: demo-user
+  namespace: apps
+  annotations:
+    konghq.com/groups: trusted
+username: demo-user
+custom_id: "1"
+credentials:
+- demo-user-jwt
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: demo-user-jwt
+  namespace: apps
+  labels:
+    konghq.com: "true"
+stringData:
+  kongCredType: jwt
+  algorithm: HS256
+  key: demo-key
+  secret: supersecret

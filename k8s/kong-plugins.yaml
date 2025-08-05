@@ -1,0 +1,22 @@
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: oidc-auth
+  namespace: apps
+plugin: openid-connect
+config:
+  issuer: "http://localhost:8080/realms/master"
+  auth_methods:
+    - bearer
+  bearer_only: true
+---
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: acl-auth
+  namespace: apps
+plugin: acl
+config:
+  allow:
+  - trusted
+  hide_groups_header: true
